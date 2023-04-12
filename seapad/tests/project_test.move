@@ -576,7 +576,7 @@ module seapad::project_test {
     fun create_clock_time_(scenario: &mut Scenario) {
         test_scenario::next_tx(scenario, ADMIN);
         let ctx = test_scenario::ctx(scenario);
-        clock::create_for_testing(ctx);
+        clock::share_for_testing(clock::create_for_testing(ctx));
     }
 }
 
